@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* SKEIRON Brand Colors from PDF */
+  --color-skeiron-pure-black: #000000;
+  --color-skeiron-payne-gray: #496371;
+  --color-skeiron-pine-green: #32977E;
+  --color-skeiron-flame: #DA4E2A;
+  --color-skeiron-gold: #F0B323;
+
+  /* Legacy variable names for backward compatibility if needed, but updated to match brand */
+  --color-skeiron-black: #000000;
+  --color-skeiron-sidebar: #060606;
+  --color-skeiron-active: #ffffff;
+  --color-skeiron-text-active: #000000;
+}
+
+body {
+  @apply bg-[#000000] text-white font-sans;
+}
+
+/* Custom range input styling */
+input[type='range'] {
+  @apply h-0.5 bg-white/10 rounded-full appearance-none cursor-pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 bg-white rounded-full shadow-[0_0_15px_rgba(255,255,255,0.4)] cursor-grab active:cursor-grabbing;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-white/60 hover:text-white hover:bg-white/5;
+}
+
+.sidebar-item.active {
+  @apply bg-white text-black font-semibold shadow-sm;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  @apply w-1;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
+
+.custom-scrollbar-light::-webkit-scrollbar {
+  @apply w-1;
+}
+
+.custom-scrollbar-light::-webkit-scrollbar-thumb {
+  @apply bg-black/5 rounded-full hover:bg-black/10 transition-colors;
+}
